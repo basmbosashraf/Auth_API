@@ -22,12 +22,16 @@ class AuthController extends Controller
                     'name'=> $request->name,
                     'email'=> $request->email,
                     'password'=> Hash::make($request->password),
+                    'role' => $request->role ?? 'employee'
                 ]
                 );
                 $token=$user->createToken('auth_token')->plainTextToken;
                 return response()->json(
-                   [ 'user'=>$user,
-                   'token'=>$token]
+                   [
+                   'email'=>$user->email,
+                   'role'  => $user->role, 
+                   'token'=>$token
+                   ]
 
                 );}
                 
@@ -47,8 +51,9 @@ class AuthController extends Controller
                         $token=$user->createToken('auth_token')->plainTextToken;
                         return response()->json(
                             [
-                                'email'=> $user->email,
-                                'token'=>$token
+                                'email' => $user->email,
+                                'role'  => $user->role, 
+                                'token' =>$token
                             ]
                             );
                         }
